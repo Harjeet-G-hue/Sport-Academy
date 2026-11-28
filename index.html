@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Find your sport, learn the fundamentals, and build a safe 30-day training habit with Sports Academy.">
+  <title>Sports Academy — Learn, Train &amp; Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="sports.js" defer></script>
+  <script src="country-codes.js" defer></script>
+  <script src="city-suggestions.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section class="profile-gate" id="profile-gate" aria-labelledby="profile-title">
+    <div class="profile-gate-card">
+      <a class="brand profile-gate-brand" href="#" aria-label="Sports Academy">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3.5 36.5 13v14L20 36.5 3.5 27V13L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m12 22 5 5 11-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>SPORTS<span>ACADEMY</span></strong><small>LEARN · TRAIN · PLAY</small></span>
+      </a>
+      <p class="eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY STARTS HERE</p>
+      <h1 id="profile-title">Welcome to<br>your <span>training ground.</span></h1>
+      <p class="profile-gate-intro" id="profile-gate-intro">Create your local athlete profile to get started. Phone numbers are not verified.</p>
+      <form class="profile-form" id="profile-form">
+        <label for="profile-name">Your name</label>
+        <input id="profile-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Alex Morgan" required>
+        <label for="profile-phone">Phone number</label>
+        <div class="phone-input-row">
+          <select id="country-code" name="countryCode" autocomplete="tel-country-code" aria-label="Country calling code" required></select>
+          <input id="profile-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="Your phone number" aria-describedby="phone-hint phone-error" required>
+        </div>
+        <small class="field-hint" id="phone-hint">Choose your country code and enter your local number.</small>
+        <small class="field-error" id="phone-error" role="alert"></small>
+        <div class="profile-form-row">
+          <div>
+            <label for="profile-age">Age</label>
+            <input id="profile-age" name="age" type="number" min="2" max="120" step="1" inputmode="numeric" placeholder="Your age" required>
+          </div>
+          <div>
+            <label for="profile-place">City or town</label>
+            <div class="city-autocomplete">
+              <input id="profile-place" name="place" type="text" autocomplete="off" maxlength="80" placeholder="Start typing a city..." aria-describedby="city-hint" aria-autocomplete="list" aria-controls="city-suggestions" aria-expanded="false" required>
+              <div class="city-suggestions hidden" id="city-suggestions" role="listbox" aria-label="City suggestions"></div>
+            </div>
+            <small class="field-hint" id="city-hint">Popular city suggestions appear as you type. You can enter any city.</small>
+          </div>
+        </div>
+        <label class="guardian-consent hidden" id="guardian-consent">
+          <input id="guardian-confirmation" name="guardian" type="checkbox">
+          <span>I am the parent or guardian setting this up for an athlete under 13.</span>
+        </label>
+        <p class="privacy-note"><span>◈</span> This is a local profile, not verified account login. Your details stay in this browser; don't enter sensitive information.</p>
+        <button class="button button-lime profile-submit" id="profile-submit" type="submit">CONTINUE TO SPORTS ACADEMY <span>↗</span></button>
+        <button class="profile-clear hidden" id="profile-clear" type="button">CLEAR THIS DEVICE'S PROFILE &amp; PROGRESS</button>
+        <p class="profile-status" id="profile-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <div class="app-shell app-locked" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-nav="home" aria-label="Sports Academy home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3.5 36.5 13v14L20 36.5 3.5 27V13L20 3.5Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m12 22 5 5 11-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>SPORTS<span>ACADEMY</span></strong><small>LEARN · TRAIN · PLAY</small></span>
+      </a>
+
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="home"><span class="nav-icon">⌂</span> Discover <span class="nav-arrow">↗</span></button>
+        <button class="nav-link" data-nav="dashboard"><span class="nav-icon">▦</span> My dashboard</button>
+      </nav>
+      <div class="sidebar-label sports-label">EXPLORE SPORTS <button class="text-button" id="all-sports-link">VIEW ALL</button></div>
+      <nav class="side-nav category-nav" aria-label="Sport categories">
+        <button class="nav-link category-link" data-category="Team sports"><span class="category-dot dot-green"></span>Team sports</button>
+        <button class="nav-link category-link" data-category="Individual sports"><span class="category-dot dot-orange"></span>Individual sports</button>
+        <button class="nav-link category-link" data-category="Indoor sports"><span class="category-dot dot-purple"></span>Indoor sports</button>
+        <button class="nav-link category-link" data-category="Outdoor sports"><span class="category-dot dot-blue"></span>Outdoor sports</button>
+        <button class="nav-link category-link" data-category="Olympic sports"><span class="category-dot dot-yellow"></span>Olympic sports</button>
+        <button class="nav-link category-link" data-category="Adventure sports"><span class="category-dot dot-red"></span>Adventure sports</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-spark">✳</span>
+          <p>Small steps make<br><strong>strong athletes.</strong></p>
+          <span class="tip-decoration">✳</span>
+        </div>
+        <div class="sidebar-profile">
+          <div class="avatar" id="sidebar-avatar">A</div>
+          <div><strong id="sidebar-profile-name">Athlete</strong><small id="sidebar-profile-age">Sports Academy member</small></div>
+          <button class="icon-button profile-menu" id="edit-profile" aria-label="Edit profile">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>SPORTS ACADEMY</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">DISCOVER</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <button class="icon-button notification-button" aria-label="Notifications">♧<i></i></button>
+          <button class="avatar top-avatar" id="top-profile-avatar" aria-label="Edit profile">A</button>
+        </div>
+      </header>
+
+      <section id="home-view" class="view active-view">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+            <h1>Find your <span>game.</span><br>Build your future.</h1>
+            <p class="welcome-subtitle">A little practice today. A whole new you tomorrow.</p>
+          </div>
+          <div class="welcome-badge"><span>✳</span><div><strong>ONE DAY<br>STRONGER</strong><small>Start where you are.</small></div></div>
+        </div>
+
+        <section class="hero-banner" aria-label="Featured sport">
+          <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1600&q=85" alt="Athletes playing football on a field">
+          <div class="hero-shade"></div>
+          <div class="hero-content">
+            <span class="hero-kicker"><span class="live-dot"></span> YOUR JOURNEY, YOUR PACE</span>
+            <h2>Every great athlete<br>starts as a beginner.</h2>
+            <p>Learn a new skill. Find your people.<br>See what you're capable of.</p>
+            <button class="button button-lime" id="start-exploring">EXPLORE SPORTS <span>↗</span></button>
+          </div>
+          <div class="hero-index"><strong>01</strong><span> / 06</span><i></i><span>READY, SET, GO</span></div>
+          <div class="hero-sticker"><span>✳</span><b>SHOW UP.<br>LEVEL UP.</b></div>
+        </section>
+
+        <section class="search-section" id="sport-search-section">
+          <div class="section-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span> THE STARTING LINE</p><h2>What moves you?</h2></div>
+            <span class="result-count" id="result-count"></span>
+          </div>
+          <label class="search-box" for="sport-search">
+            <span class="search-symbol" aria-hidden="true">⌕</span>
+            <input id="sport-search" type="search" placeholder="Search any sport..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-row">
+            <div class="category-pills" id="category-pills" aria-label="Filter by category"></div>
+            <button class="sort-button" id="sort-button" aria-label="Sort sports alphabetically">A–Z <span>⌄</span></button>
+          </div>
+          <div class="alphabet-bar" id="alphabet-bar" aria-label="Filter sports by first letter"></div>
+          <div class="sport-grid" id="sport-grid"></div>
+          <div class="empty-state hidden" id="empty-state">
+            <span>◌</span><h3>No sports found just yet.</h3><p>Try another search or clear your filters.</p>
+            <button class="button button-dark" id="clear-filters">CLEAR FILTERS</button>
+          </div>
+        </section>
+
+        <section class="bottom-cta">
+          <div><span class="cta-spark">✳</span><div><p class="eyebrow">YOUR NEXT 30 DAYS</p><h2>Progress looks good on you.</h2><p>Pick a sport. We'll help you find your rhythm.</p></div></div>
+          <button class="button button-lime" id="cta-discover">FIND YOUR SPORT <span>↗</span></button>
+        </section>
+      </section>
+
+      <section id="dashboard-view" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL TRAINING SPACE</p><h1>Your dashboard<span>.</span></h1><p class="welcome-subtitle">Every rep, every lesson, every little win — it all adds up.</p></div>
+          <button class="button button-lime" id="dashboard-find-sport">+ ADD A SPORT</button>
+        </div>
+        <div class="dashboard-summary" id="dashboard-summary"></div>
+        <div class="dashboard-columns">
+          <section class="dashboard-panel schedule-panel">
+            <div class="panel-heading"><div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>Today's training</h2></div><span class="panel-date" id="dashboard-date"></span></div>
+            <div id="dashboard-today"></div>
+          </section>
+          <section class="dashboard-panel favorites-panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR LINEUP</p><h2>My sports</h2></div><span class="favorite-count" id="favorite-count">0 sports</span></div>
+            <div class="favorite-list" id="favorite-list"></div>
+          </section>
+        </div>
+        <div class="dashboard-columns secondary-columns">
+          <section class="dashboard-panel progress-panel">
+            <div class="panel-heading"><div><p class="eyebrow">A LITTLE BETTER EACH DAY</p><h2>Training progress</h2></div></div>
+            <div id="progress-content"></div>
+          </section>
+          <section class="dashboard-panel achievement-panel">
+            <div class="panel-heading"><div><p class="eyebrow">WINS WORTH CELEBRATING</p><h2>Weekly achievements</h2></div><span class="achievement-star">✳</span></div>
+            <div id="achievement-content"></div>
+          </section>
+        </div>
+        <div class="motivation-strip"><span>✳</span><p id="motivation-quote">“You don't have to be great to start, but you have to start to be great.”</p><small>— YOUR DAILY REMINDER</small></div>
+      </section>
+
+      <section id="sport-view" class="view">
+        <div id="sport-detail"></div>
+      </section>
+
+      <footer class="site-footer"><span>SPORTS<span class="footer-accent">ACADEMY</span></span><span>Made for the love of the game. <b>✳</b></span><span>LEARN · TRAIN · PLAY</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
